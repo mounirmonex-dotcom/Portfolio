@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mounir | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;800&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-color: #0d1117;
+            --surface-color: #161b22;
+            --border-color: #30363d;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent-color: #58a6ff; /* Neon Blue */
+            --accent-glow: rgba(88, 166, 255, 0.3);
+            --font-sans: 'Inter', 'Cairo', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- RESET & BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body.lang-en {
+            font-family: 'Inter', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* --- LOADING SCREEN --- */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .loader-bar {
+            width: 200px;
+            height: 4px;
+            background: var(--surface-color);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .loader-progress {
+            width: 0%;
+            height: 100%;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-color);
+            animation: load 1.5s forwards ease-in-out;
+        }
+        @keyframes load {
+            to { width: 100%; }
+        }
+
+        /* --- BACKGROUND PARTICLES --- */
+        #particles-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        .nav-links a {
+            font-size: 0.95rem;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        .nav-links a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 8px var(--accent-glow);
+        }
+        .btn-lang {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn-lang:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--accent-color);
+        }
+        .btn-secondary {
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-main);
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent-color);
+            background: rgba(88, 166, 255, 0.05);
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding-top: 120px;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+        .hero-title span {
+            color: var(--accent-color);
+            text-shadow: 0 0 15px var(--accent-glow);
+        }
+        .hero-subtitle {
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .hero-avatar {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .avatar-box {
+            width: 300px;
+            height: 300px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: linear-gradient(45deg, var(--accent-color), #1f6feb);
+            box-shadow: 0 0 40px var(--accent-glow);
+            animation: morph 8s ease-in-out infinite alternate;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            color: var(--bg-color);
+        }
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+        }
+
+        /* --- SECTION HEADINGS --- */
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 0;
+            width: 50px; height: 3px;
+            background: var(--accent-color);
+            box-shadow: 0 0 8px var(--accent-color);
+        }
+        html[dir="rtl"] .section-title::after {
+            left: auto; right: 0;
+        }
+
+        /* --- ABOUT ME & SKILLS --- */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        .skill-bar-bg {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-glow);
+            width: 0; /* Animated on scroll */
+            transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        /* --- PROJECTS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .project-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .project-icon {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(88, 166, 255, 0.2);
+        }
+
+        /* --- SERVICES / DIGITAL PRODUCTS --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background: linear-gradient(135deg, var(--surface-color) 0%, #1c2128 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .service-card:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.02);
+        }
+        .service-card.popular {
+            border-color: rgba(88, 166, 255, 0.5);
+        }
+        .service-card.popular::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 15px; right: -30px;
+            background: var(--accent-color);
+            color: var(--bg-color);
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 4px 30px;
+            transform: rotate(45deg);
+        }
+        html[dir="rtl"] .service-card.popular::before {
+            right: auto; left: -30px;
+            transform: rotate(-45deg);
+        }
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 20px 0;
+        }
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        /* --- CONTACT --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+        .contact-info-box {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .copy-email-box {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .email-text {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+        .btn-copy {
+            background: transparent;
+            border: none;
+            color: var(--accent-color);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        .btn-copy:hover { transform: scale(1.1); }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        .social-icon:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--accent-glow);
+        }
+
+        /* Form */
+        .contact-form {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .form-group input, .form-group textarea {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            color: var(--text-main);
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        /* --- FOOTER & BACK TO TOP --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 25px; right: -60px; /* Hidden initially */
+            width: 45px; height: 45px;
+            background: var(--accent-color);
+            color: var(--bg-color);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.2rem; cursor: pointer; z-index: 99;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        .back-to-top.show {
+            right: 25px;
+        }
+        html[dir="rtl"] .back-to-top.show {
+            right: auto; left: 25px;
+        }
+
+        /* --- ANIMATIONS ON SCROLL --- */
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 968px) {
+            #hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                justify-content: center;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .about-container, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                position: fixed;
+                top: 73px; left: -100%;
+                width: 100%; height: calc(100vh - 73px);
+                background: var(--bg-color);
+                flex-direction: column;
+                padding-top: 50px;
+                transition: 0.4s ease;
+            }
+            html[dir="rtl"] .nav-links {
+                left: auto; right: -100%;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            html[dir="rtl"] .nav-links.active {
+                right: 0;
+            }
+            .menu-toggle { display: block; }
+            .hero-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body class="lang-ar">
+
+    <div id="loader">
+        <h2 style="font-family: var(--font-mono); color: var(--accent-color);">System.Init()</h2>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">&lt;MOUNIR /&gt;</div>
+            <nav class="nav-links" id="navLinks">
+                <a href="#hero" data-i18n="nav-home">الرئيسية</a>
+                <a href="#about" data-i18n="nav-about">عني</a>
+                <a href="#projects" data-i18n="nav-projects">مشاريعي</a>
+                <a href="#services" data-i18n="nav-services">خدماتي</a>
+                <a href="#contact" data-i18n="nav-contact">اتصل بي</a>
+                <button class="btn-lang" onclick="toggleLanguage()">EN</button>
+            </nav>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title"><span data-i18n="hero-greet">مرحباً، أنا</span> <br> <span style="color: #fff;">منير</span></h1>
+            <p class="hero-subtitle" data-i18n="hero-role">Linux & Full-Stack Developer</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary" data-i18n="btn-contact">تواصل معي <i class="fas fa-envelope"></i></a>
+                <a href="#projects" class="btn btn-secondary" data-i18n="btn-works">شاهد أعمالي <i class="fas fa-eye"></i></a>
+            </div>
+        </div>
+        <div class="hero-avatar">
+            <div class="avatar-box">
+                <i class="fab fa-linux"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="fade-in-element">
+        <h2 class="section-title" data-i18n="about-title">عني</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p data-i18n="about-p1">مطور برمجيات طموح من الجزائر، متخصص في إدارة أنظمة Linux وتطوير الويب المتكامل (Full-Stack). شغوف ببناء بيئات العمل المخصصة وحل المشكلات البرمجية المعقدة.</p>
+                <p data-i18n="about-p2">أدرس حالياً الرياضيات التقنية والهندسة الكهربائية، مما يمنحني خلفية تحليلية قوية في التفكير المنطقي والأمن السيبراني، بالإضافة إلى الشغف بدمج الأنظمة وأتمتة المهام اليومية.</p>
+            </div>
+            <div class="skills-container">
+                <div class="skill-item">
+                    <div class="skill-info"><span>Arch Linux / Customization (KDE/Neovim)</span><span>90%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Python (Flet / Scripting)</span><span>85%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Bash Scripting & Automation</span><span>80%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Web Security & Pentesting Foundation</span><span>70%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="70%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="fade-in-element">
+        <h2 class="section-title" data-i18n="projects-title">أعمالي ومشاريعي</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fab fa-python"></i></div>
+                    <h3 class="project-title">YT-DLP Mobile Studio</h3>
+                    <p class="project-desc" data-i18n="p1-desc">تطبيق متكامل للأجهزة المحمولة لتحميل وإدارة الفيديوهات بكفاءة عالية، مبني باستخدام بايثون وإطار عمل Flet.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Flet</span>
+                        <span class="tag">yt-dlp</span>
+                    </div>
+                </div>
+                <a href="https://github.com/mounirmonex-dotcom" target="_blank" class="btn btn-secondary"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fas fa-terminal"></i></div>
+                    <h3 class="project-title">Dotfiles & Arch Setup</h3>
+                    <p class="project-desc" data-i18n="p2-desc">ملفات الإعدادات الخاصة بي لبيئة عمل متكاملة على Arch Linux مع Neovim (Lazy.nvim) وواجهة KDE Plasma مخصصة بالكامل.</p>
+                    <div class="project-tags">
+                        <span class="tag">Lua</span>
+                        <span class="tag">Bash</span>
+                        <span class="tag">KDE</span>
+                        <span class="tag">Neovim</span>
+                    </div>
+                </div>
+                <a href="https://github.com/mounirmonex-dotcom" target="_blank" class="btn btn-secondary"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+            <div class="project-card">
+                <div>
+                    <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="project-title">Cyber Security Lab</h3>
+                    <p class="project-desc" data-i18n="p3-desc">مجموعة من السكربتات والأدوات المخصصة لاختبار اختراق شبكات الويب واكتشاف الثغرات باستخدام أدوات مثل Nmap وMetasploit.</p>
+                    <div class="project-tags">
+                        <span class="tag">Networking</span>
+                        <span class="tag">Pentesting</span>
+                        <span class="tag">Linux</span>
+                    </div>
+                </div>
+                <a href="https://github.com/mounirmonex-dotcom" target="_blank" class="btn btn-secondary"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="fade-in-element">
+        <h2 class="section-title" data-i18n="services-title">خدماتي ومنتجاتي الرقمية</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="project-icon"><i class="fas fa-cogs"></i></div>
+                <h3 style="margin-bottom: 10px;" data-i18n="s1-title">أتمتة المهام وسكربتات Bash/Python</h3>
+                <p class="project-desc" data-i18n="s1-desc">بناء سكربتات مخصصة لتنظيم الملفات، النسخ الاحتياطي التلقائي، وأتمتة أي مهمة متكررة على نظام Linux الخاص بك.</p>
+                <div class="price">25$ <span>/ script</span></div>
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;" data-i18n="btn-buy">شراء الخدمة</a>
+            </div>
+            <div class="service-card popular">
+                <div class="project-icon"><i class="fas fa-desktop"></i></div>
+                <h3 style="margin-bottom: 10px;" data-i18n="s2-title">تخصيص كامل لأنظمة Linux (Rice)</h3>
+                <p class="project-desc" data-i18n="s2-desc">تحويل واجهتك التقليدية إلى بيئة عمل مذهلة ومخصصة بالكامل (KDE/WMs) مع تحسين أداء الإنتاجية واختصارات الكيبورد.</p>
+                <div class="price">50$ <span>/ setup</span></div>
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;" data-i18n="btn-buy">شراء الخدمة</a>
+            </div>
+            <div class="service-card">
+                <div class="project-icon"><i class="fas fa-code"></i></div>
+                <h3 style="margin-bottom: 10px;" data-i18n="s3-title">تطوير واجهات وتطبيقات مخصصة</h3>
+                <p class="project-desc" data-i18n="s3-desc">تطوير برمجيات وتطبيقات سطح مكتب أو ويب متجاوبة باستخدام بايثون وتقنيات الويب الحديثة لتلبية احتياجاتك.</p>
+                <div class="price">90$<span>+</span></div>
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;" data-i18n="btn-buy">شراء الخدمة</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="fade-in-element">
+        <h2 class="section-title" data-i18n="contact-title">تواصل معي</h2>
+        <div class="contact-container">
+            <div class="contact-info-box">
+                <p data-i18n="contact-p">هل لديك مشروع ترغب في بنائه أو فكرة تريد مناقشتها؟ لا تتردد في مراسلتي مباشرة عبر البريد الإلكتروني أو حسابات التواصل الاجتماعي.</p>
+                
+                <div class="copy-email-box">
+                    <span class="email-text">maxnewbie24@gmail.com</span>
+                    <button class="btn-copy" onclick="copyEmail()" title="نسخ البريد"><i class="far fa-copy" id="copyIcon"></i></button>
+                </div>
+
+                <div class="social-icons">
+                    <a href="https://github.com/mounirmonex-dotcom" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('تم إرسال الرسالة بنجاح! (محاكاة)');">
+                <div class="form-group">
+                    <label data-i18n="label-name">الاسم</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label-email">البريد الإلكتروني</label>
+                    <input type="email" required placeholder="example@mail.com">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label-msg">الرسالة</label>
+                    <textarea rows="5" required placeholder="Hi Mounir..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="justify-content: center;" data-i18n="btn-send">إرسال الرسالة</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Mounir. Developed with <i class="fa-solid fa-heart" style="color: var(--accent-color);"></i> on Arch Linux.</p>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></div>
+
+
+    <script>
+        /* --- MULTI-LANGUAGE DICTIONARY --- */
+        const translations = {
+            ar: {
+                "nav-home": "الرئيسية", "nav-about": "عني", "nav-projects": "مشاريعي", "nav-services": "خدماتي", "nav-contact": "اتصل بي",
+                "hero-greet": "مرحباً، أنا", "hero-role": "Linux & Full-Stack Developer",
+                "btn-contact": "تواصل معي", "btn-works": "شاهد أعمالي",
+                "about-title": "عني", "about-p1": "مطور برمجيات طموح من الجزائر، متخصص في إدارة أنظمة Linux وتطوير الويب المتكامل (Full-Stack). شغوف ببناء بيئات العمل المخصصة وحل المشكلات البرمجية المعقدة.",
+                "about-p2": "أدرس حالياً الرياضيات التقنية والهندسة الكهربائية، مما يمنحني خلفية تحليلية قوية في التفكير المنطقي والأمن السيبراني، بالإضافة إلى الشغف بدمج الأنظمة وأتمتة المهام اليومية.",
+                "projects-title": "أعمالي ومشاريعي",
+                "p1-desc": "تطبيق متكامل للأجهزة المحمولة لتحميل وإدارة الفيديوهات بكفاءة عالية، مبني باستخدام بايثون وإطار عمل Flet.",
+                "p2-desc": "ملفات الإعدادات الخاصة بي لبيئة عمل متكاملة على Arch Linux مع Neovim (Lazy.nvim) وواجهة KDE Plasma مخصصة بالكامل.",
+                "p3-desc": "مجموعة من السكربتات والأدوات المخصصة لاختبار اختراق شبكات الويب واكتشاف الثغرات باستخدام أدوات مثل Nmap وMetasploit.",
+                "services-title": "خدماتي ومنتجاتي الرقمية",
+                "s1-title": "أتمتة المهام وسكربتات Bash/Python", "s1-desc": "بناء سكربتات مخصصة لتنظيم الملفات، النسخ الاحتياطي التلقائي، وأتمتة أي مهمة متكررة على نظام Linux الخاص بك.",
+                "s2-title": "تخصيص كامل لأنظمة Linux (Rice)", "s2-desc": "تحويل واجهتك التقليدية إلى بيئة عمل مذهلة ومخصصة بالكامل (KDE/WMs) مع تحسين أداء الإنتاجية واختصارات الكيبورد.",
+                "s3-title": "تطوير واجهات وتطبيقات مخصصة", "s3-desc": "تطوير برمجيات وتطبيقات سطح مكتب أو ويب متجاوبة باستخدام بايثون وتقنيات الويب الحديثة لتلبية احتياجاتك.",
+                "btn-buy": "شراء الخدمة", "contact-title": "تواصل معي",
+                "contact-p": "هل لديك مشروع ترغب في بنائه أو فكرة تريد مناقشتها؟ لا تتردد في مراسلتي مباشرة عبر البريد الإلكتروني أو حسابات التواصل الاجتماعي.",
+                "label-name": "الاسم", "label-email": "البريد الإلكتروني", "label-msg": "الرسالة", "btn-send": "إرسال الرسالة"
+            },
+            en: {
+                "nav-home": "Home", "nav-about": "About", "nav-projects": "Projects", "nav-services": "Services", "nav-contact": "Contact",
+                "hero-greet": "Hi, I am", "hero-role": "Linux & Full-Stack Developer",
+                "btn-contact": "Contact Me", "btn-works": "View Works",
+                "about-title": "About Me", "about-p1": "An ambitious software developer from Algeria, specializing in Linux systems administration and Full-Stack web development. Passionate about building custom environments and solving complex algorithmic problems.",
+                "about-p2": "Currently studying Technical Mathematics and Electrical Engineering, which gives me a strong logical background for cybersecurity, systems integration, and automation workflows.",
+                "projects-title": "My Projects",
+                "p1-desc": "A complete mobile app for high-efficiency video downloading and studio management, built with Python and Flet framework.",
+                "p2-desc": "My personal configuration files for an optimized workflow on Arch Linux, featuring Neovim (Lazy.nvim) and a customized KDE Plasma desktop.",
+                "p3-desc": "A set of custom scripts and environments dedicated to web security testing, network reconnaissance, and vulnerability exploitation using Nmap and Metasploit.",
+                "services-title": "Services & Digital Products",
+                "s1-title": "Task Automation (Bash/Python)", "s1-desc": "Custom scripts built to manage files, perform automatic backups, and automate any repetitive task on your Linux ecosystem.",
+                "s2-title": "Full Linux Customization (Rice)", "s2-desc": "Transform your stock Linux interface into a stunning, high-productivity environment (KDE/WMs) optimized with custom hotkeys.",
+                "s3-title": "Custom App & UI Development", "s3-desc": "Building efficient desktop utilities or sleek responsive web interfaces tailored specifically to your project requirements.",
+                "btn-buy": "Purchase Service", "contact-title": "Get In Touch",
+                "contact-p": "Have a project in mind or looking to collaborate on a script? Feel free to reach out via email or any of my social links below.",
+                "label-name": "Name", "label-email": "Email", "label-msg": "Message", "btn-send": "Send Message"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.body.className = currentLang === 'ar' ? 'lang-ar' : 'lang-en';
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelector('.btn-lang').innerText = currentLang === 'ar' ? 'EN' : 'AR';
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
+            });
+        }
+
+        /* --- MOBILE MENU TOGGLE --- */
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        /* --- COPY EMAIL FUNCTION --- */
+        function copyEmail() {
+            navigator.clipboard.writeText('maxnewbie24@gmail.com');
+            const icon = document.getElementById('copyIcon');
+            icon.className = "fas fa-check";
+            icon.style.color = "#238636";
+            setTimeout(() => {
+                icon.className = "far fa-copy";
+                icon.style.color = "var(--accent-color)";
+            }, 2000);
+        }
+
+        /* --- BACK TO TOP & SCROLL HANDLERS --- */
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            // Back to top button visibility
+            if (window.scrollY > 400) backToTop.classList.add('show');
+            else backToTop.classList.remove('show');
+
+            // Scroll animations & Skill Bars trigger
+            document.querySelectorAll('.fade-in-element').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                    // Trigger skill bar animations inside this section if applicable
+                    el.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                }
+            });
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* --- HIDE LOADER --- */
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 1000); // Small buffer to ensure visual smoothness
+        });
+
+        /* --- PARTICLES EFFECT (CANVAS) --- */
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+            }
+            update() {
+                this.x += this.xSpeed;
+                this.y += this.ySpeed;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(88, 166, 255, 0.2)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 70; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+</html>
